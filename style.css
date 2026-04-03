@@ -1,0 +1,933 @@
+/* ============================================
+   style.css - Main Stylesheet
+   Bike Rental Management System
+   ============================================ */
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap');
+
+/* --- CSS Variables (Color Palette) --- */
+:root {
+    --primary:       #FF6B35;   /* Vibrant orange - energetic */
+    --primary-dark:  #E85D2A;
+    --primary-light: #FF8C5A;
+    --secondary:     #1A1A2E;   /* Deep navy */
+    --accent:        #FFD700;   /* Gold accent */
+    --success:       #2ECC71;
+    --danger:        #E74C3C;
+    --warning:       #F39C12;
+    --info:          #3498DB;
+    --light-bg:      #F8F6F2;
+    --card-bg:       #FFFFFF;
+    --text-dark:     #1A1A2E;
+    --text-muted:    #6C757D;
+    --border:        #E8E8E8;
+    --shadow:        0 4px 20px rgba(0,0,0,0.08);
+    --shadow-hover:  0 8px 30px rgba(255,107,53,0.2);
+    --radius:        12px;
+    --radius-lg:     20px;
+}
+
+/* --- Reset & Base --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+    background: var(--secondary) !important;
+    padding: 0.8rem 1rem;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary) !important;
+    letter-spacing: -0.5px;
+}
+
+.navbar-brand span {
+    color: var(--accent);
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255,255,255,0.85) !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    margin: 0 2px;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: #fff !important;
+    background: rgba(255,107,53,0.2);
+}
+
+.navbar-toggler {
+    border-color: rgba(255,255,255,0.3);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ============================================
+   HERO / BANNER
+   ============================================ */
+.hero-section {
+    background: linear-gradient(135deg, var(--secondary) 0%, #16213E 50%, #0F3460 100%);
+    color: white;
+    padding: 80px 0 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,107,53,0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.hero-section h1 span {
+    color: var(--primary);
+}
+
+.hero-section p {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2rem;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(255,107,53,0.15);
+    border: 1px solid rgba(255,107,53,0.4);
+    color: var(--primary-light);
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+}
+
+.hero-stat {
+    text-align: center;
+}
+
+.hero-stat .number {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+}
+
+.hero-stat .label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary-custom {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary-custom:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,107,53,0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-outline-custom {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-outline-custom:hover {
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+}
+
+/* ============================================
+   CARDS - BIKE CARDS
+   ============================================ */
+.section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.section-header h2 {
+    font-size: 2.2rem;
+    color: var(--secondary);
+    margin-bottom: 0.5rem;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.section-header .line {
+    width: 60px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 2px;
+    margin: 0.8rem auto 0;
+}
+
+.bike-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border);
+    height: 100%;
+}
+
+.bike-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.bike-card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+}
+
+.bike-card-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.bike-card-img-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #FFE4D6, #FFD0B5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+}
+
+.bike-card-body {
+    padding: 1.4rem;
+}
+
+.bike-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--secondary);
+    margin-bottom: 0.4rem;
+}
+
+.bike-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.bike-price {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.8rem;
+}
+
+.bike-price span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-family: 'Nunito', sans-serif;
+}
+
+.badge-available {
+    background: rgba(46,204,113,0.12);
+    color: #27AE60;
+    border: 1px solid rgba(46,204,113,0.3);
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-unavailable {
+    background: rgba(231,76,60,0.12);
+    color: var(--danger);
+    border: 1px solid rgba(231,76,60,0.3);
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   AUTH FORMS (Login / Register)
+   ============================================ */
+.auth-wrapper {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, #f8f6f2 0%, #fff0e8 100%);
+}
+
+.auth-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 440px;
+    border-top: 4px solid var(--primary);
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 1.8rem;
+}
+
+.auth-logo .icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.auth-logo h2 {
+    font-size: 1.7rem;
+    color: var(--secondary);
+    margin-bottom: 0.3rem;
+}
+
+.auth-logo p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.form-label {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--secondary);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-control {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    background: #FAFAFA;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(255,107,53,0.12);
+    background: white;
+    outline: none;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.auth-link a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-link a:hover { text-decoration: underline; }
+
+/* ============================================
+   ALERTS / MESSAGES
+   ============================================ */
+.alert-custom {
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.alert-success-custom {
+    background: rgba(46,204,113,0.12);
+    border: 1px solid rgba(46,204,113,0.4);
+    color: #1E8449;
+}
+
+.alert-error-custom {
+    background: rgba(231,76,60,0.1);
+    border: 1px solid rgba(231,76,60,0.3);
+    color: #C0392B;
+}
+
+.alert-info-custom {
+    background: rgba(52,152,219,0.1);
+    border: 1px solid rgba(52,152,219,0.3);
+    color: #2471A3;
+}
+
+/* ============================================
+   BOOKING FORM
+   ============================================ */
+.booking-wrapper {
+    padding: 2.5rem 0;
+}
+
+.booking-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.booking-card h3 {
+    color: var(--secondary);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+}
+
+.price-summary {
+    background: linear-gradient(135deg, #FFF8F5, #FFE8D8);
+    border: 2px solid rgba(255,107,53,0.2);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin: 1.2rem 0;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    font-size: 0.92rem;
+}
+
+.price-row.total {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    border-top: 1px solid rgba(255,107,53,0.2);
+    margin-top: 8px;
+    padding-top: 10px;
+    font-family: 'Baloo 2', cursive;
+}
+
+/* ============================================
+   DASHBOARD / HISTORY TABLE
+   ============================================ */
+.page-header {
+    background: linear-gradient(135deg, var(--secondary) 0%, #16213E 100%);
+    color: white;
+    padding: 2.5rem 0;
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+}
+
+.page-header p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.table-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.table-card table {
+    margin: 0;
+}
+
+.table-card thead th {
+    background: var(--secondary);
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 16px;
+    border: none;
+}
+
+.table-card tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+}
+
+.table-card tbody tr:hover {
+    background: #FFF8F5;
+}
+
+.table-card tbody td {
+    padding: 12px 16px;
+    vertical-align: middle;
+    font-size: 0.92rem;
+    border: none;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-confirmed {
+    background: rgba(52,152,219,0.12);
+    color: #2471A3;
+    border: 1px solid rgba(52,152,219,0.3);
+}
+
+.status-completed {
+    background: rgba(46,204,113,0.12);
+    color: #27AE60;
+    border: 1px solid rgba(46,204,113,0.3);
+}
+
+.status-cancelled {
+    background: rgba(231,76,60,0.1);
+    color: var(--danger);
+    border: 1px solid rgba(231,76,60,0.3);
+}
+
+/* ============================================
+   ADMIN DASHBOARD
+   ============================================ */
+.admin-sidebar {
+    background: var(--secondary);
+    min-height: 100vh;
+    padding: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    z-index: 100;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.2);
+    overflow-y: auto;
+}
+
+.admin-sidebar-brand {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.admin-sidebar-brand h4 {
+    color: var(--primary);
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.admin-sidebar-brand p {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.78rem;
+    margin: 0;
+}
+
+.admin-nav {
+    padding: 1rem 0;
+    list-style: none;
+    margin: 0;
+}
+
+.admin-nav li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 1.5rem;
+    color: rgba(255,255,255,0.75);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.admin-nav li a:hover,
+.admin-nav li a.active {
+    color: white;
+    background: rgba(255,107,53,0.12);
+    border-left-color: var(--primary);
+}
+
+.admin-nav li a .icon {
+    font-size: 1.1rem;
+    width: 22px;
+    text-align: center;
+}
+
+.admin-content {
+    margin-left: 260px;
+    min-height: 100vh;
+    background: var(--light-bg);
+}
+
+.admin-topbar {
+    background: white;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+.admin-topbar h5 {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 1.2rem;
+}
+
+.admin-body {
+    padding: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    color: inherit;
+    text-decoration: none;
+}
+
+.stat-card .stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.stat-card .stat-number {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-orange .stat-icon { background: rgba(255,107,53,0.12); color: var(--primary); }
+.stat-blue   .stat-icon { background: rgba(52,152,219,0.12); color: var(--info); }
+.stat-green  .stat-icon { background: rgba(46,204,113,0.12); color: var(--success); }
+.stat-gold   .stat-icon { background: rgba(255,215,0,0.15);  color: #E6AC00; }
+
+.stat-orange .stat-number { color: var(--primary); }
+.stat-blue   .stat-number { color: var(--info); }
+.stat-green  .stat-number { color: var(--success); }
+.stat-gold   .stat-number { color: #E6AC00; }
+
+/* ============================================
+   SEARCH BAR
+   ============================================ */
+.search-bar {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 2rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+}
+
+.search-bar .input-group {
+    max-width: 500px;
+}
+
+.search-input {
+    border: 2px solid var(--border);
+    border-right: none;
+    border-radius: 50px 0 0 50px !important;
+    padding: 10px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+}
+
+.search-input:focus {
+    border-color: var(--primary);
+    box-shadow: none;
+}
+
+.search-btn {
+    background: var(--primary);
+    border: none;
+    border-radius: 0 50px 50px 0 !important;
+    padding: 10px 20px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filter-select {
+    border: 2px solid var(--border);
+    border-radius: 50px !important;
+    padding: 8px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    color: var(--secondary);
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.filter-select:focus {
+    border-color: var(--primary);
+    box-shadow: none;
+    outline: none;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+    background: var(--secondary);
+    color: rgba(255,255,255,0.7);
+    padding: 2.5rem 0 1.5rem;
+    margin-top: 4rem;
+}
+
+.footer h5 {
+    color: white;
+    font-family: 'Baloo 2', cursive;
+    margin-bottom: 0.8rem;
+}
+
+.footer p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+}
+
+/* ============================================
+   CONFIRMATION / SUCCESS PAGE
+   ============================================ */
+.success-card {
+    text-align: center;
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 3rem 2rem;
+    box-shadow: var(--shadow);
+    max-width: 520px;
+    margin: 3rem auto;
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.success-card h2 {
+    color: var(--success);
+    margin-bottom: 0.8rem;
+}
+
+.booking-details-box {
+    background: var(--light-bg);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    text-align: left;
+}
+
+.booking-details-box .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 0.92rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.booking-details-box .detail-row:last-child {
+    border-bottom: none;
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 1rem;
+    padding-top: 10px;
+}
+
+.booking-details-box .detail-row .label {
+    color: var(--text-muted);
+}
+
+/* ============================================
+   ADMIN MOBILE TOGGLE
+   ============================================ */
+.admin-mobile-toggle {
+    display: none;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+.section-padding { padding: 4rem 0; }
+.text-primary-custom { color: var(--primary) !important; }
+.bg-primary-custom { background: var(--primary) !important; }
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+}
+
+.empty-state .icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.empty-state h4 { margin-bottom: 0.5rem; color: var(--secondary); }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .hero-section h1 { font-size: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+    .hero-stat .number { font-size: 1.5rem; }
+    .admin-sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .admin-sidebar.show { transform: translateX(0); }
+    .admin-content { margin-left: 0; }
+    .admin-mobile-toggle { display: inline-block; }
+    .admin-body { padding: 1rem; }
+    .auth-card { padding: 1.8rem 1.5rem; }
+}
